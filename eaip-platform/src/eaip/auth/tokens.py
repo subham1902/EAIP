@@ -6,6 +6,7 @@ import base64
 import hashlib
 import hmac
 import json
+import os
 import uuid
 from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
@@ -128,6 +129,11 @@ class TokenService:
             default_ttl_seconds=float((config or TokenConfig()).refresh_token_ttl_seconds * 2),
         )
         self._token_strings: dict[str, str] = {}
+        self._revoked_ids: set[str] = set()
+        self._stateless_fallback = (
+            os.environ.get("VERCEL") == "1"
+            or os.environ.get("EAIP_STATELESS_TOKENS") == "1"
+        )
         self._event_bus = event_bus
 
     @property
@@ -191,30 +197,35 @@ class TokenService:
             return False, {}, str(exc)
 
         token_id = payload.get("jti", "")
-        stored = await self._tokens.get(token_id)
+        if token_id in self._revoked_ids:
+            return False, {}, "Token revoked"
 
-        if stored is None:
-            err = "Token not found in store"
-            await self._emit(TokenValidated(token_id=token_id, valid=False, error=err))
-            return False, {}, err
+        stored = await self._tokens.get(token_id)
 
         now = datetime.now(UTC)
         exp_ts = payload.get("exp", 0)
         if now.timestamp() > exp_ts:
-            expired = stored.model_copy(update={"status": TokenStatus.EXPIRED})
-            await self._tokens.add(expired, ttl_seconds=60.0)
-            await self._emit(
-                TokenExpired(
-                    token_id=token_id, subject=stored.subject, token_type=stored.type.value
+            if stored is not None:
+                expired = stored.model_copy(update={"status": TokenStatus.EXPIRED})
+                await self._tokens.add(expired, ttl_seconds=60.0)
+                await self._emit(
+                    TokenExpired(
+                        token_id=token_id, subject=stored.subject, token_type=stored.type.value
+                    )
                 )
-            )
             return False, {}, "Token expired"
 
-        if stored.status == TokenStatus.REVOKED:
-            return False, {}, "Token revoked"
+        if stored is None:
+            if not self._stateless_fallback:
+                err = "Token not found in store"
+                await self._emit(TokenValidated(token_id=token_id, valid=False, error=err))
+                return False, {}, err
+        else:
+            if stored.status == TokenStatus.REVOKED:
+                return False, {}, "Token revoked"
 
-        if stored.status == TokenStatus.SUSPENDED:
-            return False, {}, "Token suspended"
+            if stored.status == TokenStatus.SUSPENDED:
+                return False, {}, "Token suspended"
 
         claims = payload.get("claims", {})
         await self._emit(TokenValidated(token_id=token_id, valid=True))
@@ -229,12 +240,16 @@ class TokenService:
         token_id = payload.get("jti", "")
         stored = await self._tokens.get(token_id)
         if stored is None:
-            raise TokenInvalidError("Refresh token not found")
+            if not self._stateless_fallback:
+                raise TokenInvalidError("Refresh token not found")
+            if payload.get("type") != TokenType.REFRESH.value:
+                raise TokenInvalidError("Token is not a refresh token")
+            subject = str(payload.get("sub", ""))
+        else:
+            if stored.type != TokenType.REFRESH:
+                raise TokenInvalidError("Token is not a refresh token")
+            subject = stored.subject
 
-        if stored.type != TokenType.REFRESH:
-            raise TokenInvalidError("Token is not a refresh token")
-
-        subject = stored.subject
         new_access = await self.create_token(
             subject=subject,
             type=TokenType.ACCESS,
@@ -259,6 +274,7 @@ class TokenService:
         return new_access, new_refresh
 
     async def revoke_token(self, token_id: str) -> None:
+        self._revoked_ids.add(token_id)
         stored = await self._tokens.get(token_id)
         if stored is None:
             return
