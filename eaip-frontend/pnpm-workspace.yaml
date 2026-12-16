@@ -1,0 +1,12 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+overrides:
+  "@types/node": "^26.0.0"
+allowBuilds:
+  "@swc/core": true
+  core-js-pure: false
+  esbuild: true
+  msw: true
+  sharp: true
+  unrs-resolver: true
