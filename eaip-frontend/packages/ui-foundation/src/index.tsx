@@ -1,78 +1,126 @@
-import type { ReactNode, HTMLAttributes } from "react";
+export { Card, CardHeader, CardContent, CardFooter } from "./enhanced-card";
+export type { CardProps, CardVariant } from "./enhanced-card";
 
-// Card
-export interface CardProps extends HTMLAttributes<HTMLDivElement> {
-  children: ReactNode;
-}
+export { MetricCard, StatCard, InfoCard } from "./data-cards";
+export type { MetricCardProps, InfoCardProps } from "./data-cards";
 
-export function Card({ children, className, ...props }: CardProps) {
-  return (
-    <div
-      className={["rounded-xl border border-gray-200 bg-white shadow-sm", className]
-        .filter(Boolean)
-        .join(" ")}
-      {...props}
-    >
-      {children}
-    </div>
-  );
-}
+export { DataTable } from "./data-table";
+export type { DataTableProps, Column } from "./data-table";
 
-export function CardHeader({ children, className, ...props }: CardProps) {
-  return (
-    <div
-      className={["border-b border-gray-200 px-6 py-4", className].filter(Boolean).join(" ")}
-      {...props}
-    >
-      {children}
-    </div>
-  );
-}
+export {
+  Dialog,
+  DialogRoot,
+  DialogTrigger,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+  DialogClose,
+} from "./dialog";
+export type {
+  DialogRootProps,
+  DialogTriggerProps,
+  DialogContentProps,
+  DialogTitleProps,
+  DialogDescriptionProps,
+} from "./dialog";
 
-export function CardContent({ children, className, ...props }: CardProps) {
-  return (
-    <div className={["px-6 py-4", className].filter(Boolean).join(" ")} {...props}>
-      {children}
-    </div>
-  );
-}
+export { Drawer, Sheet } from "./drawer";
+export type { DrawerProps, DrawerPosition, DrawerSize } from "./drawer";
 
-// Dialog
-export interface DialogProps {
-  open: boolean;
-  onClose: () => void;
-  title: string;
-  children: ReactNode;
-}
+export { NotificationEngine, NotificationRenderer } from "./notification-framework";
+export type {
+  NotificationItem,
+  NotificationType,
+  NotificationVariant,
+} from "./notification-framework";
 
-export function Dialog({ open, onClose, title, children }: DialogProps) {
-  if (!open) return null;
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center"
-      role="dialog"
-      aria-modal="true"
-      aria-label={title}
-    >
-      <button
-        className="fixed inset-0 bg-black/50"
-        onClick={onClose}
-        aria-label="Close dialog"
-        type="button"
-      />
-      <div className="relative z-10 w-full max-w-lg rounded-xl bg-white p-6 shadow-xl">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold">{title}</h2>
-          <button
-            onClick={onClose}
-            className="text-gray-400 hover:text-gray-600"
-            aria-label="Close"
-          >
-            &times;
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>
-  );
-}
+export {
+  ContextMenu,
+  ContextMenuRoot,
+  ContextMenuTrigger,
+  ContextMenuContent,
+  ContextMenuItem,
+} from "./context-menu";
+export type {
+  ContextMenuRootProps,
+  ContextMenuTriggerProps,
+  ContextMenuContentProps,
+  ContextMenuItemProps,
+} from "./context-menu";
+
+export { NavigationGroups, NavigationItems, ContextNavigation } from "./nav-foundation";
+export type {
+  NavigationGroupData,
+  NavItemData,
+  NavigationGroupsProps,
+  NavigationItemsProps,
+  ContextNavigationProps,
+} from "./nav-foundation";
+
+export { CommandPaletteShell } from "./command-palette-shell";
+export type { CommandPaletteItem, CommandPaletteShellProps } from "./command-palette-shell";
+
+export {
+  Tooltip,
+  TooltipRoot,
+  TooltipTrigger,
+  TooltipContent,
+  Popover,
+  PopoverRoot,
+  PopoverTrigger,
+  PopoverContent,
+  Divider,
+} from "@eaip/ui-primitives";
+export type {
+  TooltipRootProps,
+  TooltipTriggerProps,
+  TooltipContentProps,
+  PopoverRootProps,
+  PopoverTriggerProps,
+  PopoverContentProps,
+  DividerProps,
+} from "@eaip/ui-primitives";
+
+export { Tabs } from "./enhanced-tabs";
+export type { TabsProps, Tab, TabsVariant } from "./enhanced-tabs";
+
+export { Accordion } from "./enhanced-accordion";
+export type { AccordionProps, AccordionItem, AccordionSize } from "./enhanced-accordion";
+
+export { Stepper } from "./enhanced-stepper";
+export type { StepperProps, Step } from "./enhanced-stepper";
+
+export { Pagination } from "./enhanced-pagination";
+export type { PaginationProps, PaginationSize } from "./enhanced-pagination";
+
+export { Alert } from "./alert";
+export type { AlertProps, AlertVariant } from "./alert";
+
+export { Toast, ToastContainer } from "./toast";
+export type { ToastProps, ToastVariant, ToastContainerProps } from "./toast";
+
+export { Banner } from "./banner";
+export type { BannerProps, BannerVariant } from "./banner";
+
+export {
+  DropdownMenu,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuLabel,
+} from "./dropdown-menu";
+export type {
+  DropdownMenuProps,
+  DropdownMenuItemProps,
+  DropdownMenuLabelProps,
+} from "./dropdown-menu";
+
+export { TabNav } from "./tab-nav";
+export type { TabNavProps, TabNavItem } from "./tab-nav";
+
+export { Sidebar } from "./sidebar";
+export type { SidebarProps, SidebarItem } from "./sidebar";
+
+export { LoginShell } from "./login-shell";
+export type { LoginShellProps } from "./login-shell";
+export { EAIPAtmosphere } from "./eaip-atmosphere";
+export type { EAIPAtmosphereProps } from "./eaip-atmosphere";

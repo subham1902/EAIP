@@ -14,17 +14,17 @@ export const tokens = {
       950: "#0a0a0a",
     },
     primary: {
-      50: "#eff6ff",
-      100: "#dbeafe",
-      200: "#bfdbfe",
-      300: "#93c5fd",
-      400: "#60a5fa",
-      500: "#3b82f6",
-      600: "#2563eb",
-      700: "#1d4ed8",
-      800: "#1e40af",
-      900: "#1e3a8a",
-      950: "#172554",
+      50: "#eef0fa",
+      100: "#dcdff5",
+      200: "#b9bceb",
+      300: "#969adf",
+      400: "#7378d3",
+      500: "#4338ca",
+      600: "#3730a3",
+      700: "#2e288a",
+      800: "#282370",
+      900: "#231e5a",
+      950: "#1a1642",
     },
     success: {
       50: "#f0fdf4",
@@ -98,6 +98,32 @@ export const tokens = {
     xl: "0.75rem",
     full: "9999px",
   },
+  motion: {
+    duration: {
+      instant: "0ms",
+      micro: "100ms",
+      fast: "150ms",
+      normal: "250ms",
+      medium: "350ms",
+      slow: "450ms",
+      deliberate: "600ms",
+    },
+    easing: {
+      linear: "linear",
+      ease: "ease",
+      "ease-in": "ease-in",
+      "ease-out": "ease-out",
+      "ease-in-out": "ease-in-out",
+      premium: "cubic-bezier(0.16, 1, 0.3, 1)",
+      snappy: "cubic-bezier(0.4, 0, 0.2, 1)",
+      bounce: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+    },
+    spring: {
+      stiffness: 300,
+      damping: 30,
+      mass: 1,
+    },
+  },
 } as const;
 
 export type TokenColor = typeof tokens.color;
@@ -105,5 +131,6 @@ export type TokenSpacing = typeof tokens.spacing;
 export type TokenTypography = typeof tokens.typography;
 export type TokenShadow = typeof tokens.shadow;
 export type TokenRadius = typeof tokens.radius;
+export type TokenMotion = typeof tokens.motion;
 
 export type DesignTokens = typeof tokens;

@@ -11,22 +11,23 @@
   "packageManager": "pnpm@11.9.0",
   "scripts": {
     "dev": "turbo dev",
+    "dev:enterprise": "turbo dev --filter=enterprise-console",
     "build": "turbo build",
     "build:packages": "turbo build --filter=./packages/*",
     "lint": "turbo lint",
     "lint:fix": "turbo lint -- --fix",
     "format": "prettier --check \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,md,css,scss,yaml,yml}\"",
     "format:fix": "prettier --write \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,md,css,scss,yaml,yml}\"",
-    "test": "turbo test",
-    "test:watch": "turbo test:watch",
-    "test:coverage": "turbo test:coverage",
+    "test": "cross-env NODE_ENV=test turbo test",
+    "test:watch": "cross-env NODE_ENV=test turbo test:watch",
+    "test:coverage": "cross-env NODE_ENV=test turbo test:coverage",
     "typecheck": "turbo typecheck",
     "clean": "turbo clean && rimraf node_modules",
     "storybook": "turbo storybook",
     "storybook:build": "turbo storybook:build",
     "chromatic": "turbo chromatic",
-    "e2e": "turbo e2e",
-    "e2e:ui": "turbo e2e:ui",
+    "e2e": "turbo test:e2e",
+    "e2e:ui": "turbo test:e2e:ui",
     "changeset": "changeset",
     "changeset:version": "changeset version",
     "changeset:publish": "changeset publish",
@@ -65,7 +66,6 @@
     "@vitejs/plugin-react": "^5.2.0",
     "@vitest/coverage-v8": "^4.0.0",
     "@vitest/ui": "^4.0.0",
-    "vite-tsconfig-paths": "^4.3.0",
     "autoprefixer": "^10.4.0",
     "chromatic": "^18.0.0",
     "concurrently": "^10.0.0",
@@ -93,6 +93,7 @@
     "turbo": "^2.10.0",
     "typescript": "^5.9.0",
     "typescript-eslint": "^8.63.0",
+    "vite-tsconfig-paths": "^4.3.0",
     "vitest": "^4.0.0"
   },
   "lint-staged": {
@@ -103,5 +104,11 @@
     "*.{json,md,css,scss,yaml,yml}": [
       "prettier --write"
     ]
+  },
+  "dependencies": {
+    "three": "^0.170.0",
+    "@hookform/resolvers": "^5.4.0",
+    "react-hook-form": "^7.82.0",
+    "zod": "^4.4.3"
   }
 }

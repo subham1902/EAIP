@@ -1,11 +1,15 @@
 {
   "dependencies": {
+    "@eaip/core": "workspace:*",
+    "@eaip/icons": "workspace:*",
     "@eaip/ui-foundation": "workspace:*",
-    "react": "^19.1.0"
+    "@eaip/utilities": "workspace:*",
+    "react": "^19.1.0",
+    "recharts": "^3.10.0"
   },
-  "types": "./src/index.ts",
+  "types": "./src/index.tsx",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.tsx"
   },
   "scripts": {
     "test:coverage": "vitest run --coverage",
@@ -16,14 +20,14 @@
     "clean": "rimraf dist .turbo"
   },
   "devDependencies": {
-    "typescript": "^5.8.3",
+    "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "jsdom": "^26.0.0",
-    "@types/react": "^19.1.2",
+    "typescript": "^5.8.3",
     "vitest": "^3.1.2"
   },
   "name": "@eaip/ui-visualizations",
-  "main": "./src/index.ts",
+  "main": "./src/index.tsx",
   "private": true,
   "type": "module",
   "version": "0.0.0"

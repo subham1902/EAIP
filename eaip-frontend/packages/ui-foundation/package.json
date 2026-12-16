@@ -1,13 +1,17 @@
 {
   "dependencies": {
-    "react": "^19.1.0",
-    "@eaip/ui-primitives": "workspace:*",
+    "@eaip/core": "workspace:*",
     "@eaip/hooks": "workspace:*",
-    "@eaip/icons": "workspace:*"
+    "@eaip/icons": "workspace:*",
+    "@eaip/motion": "workspace:*",
+    "@eaip/ui-primitives": "workspace:*",
+    "clsx": "^2.1.1",
+    "react": "^19.1.0",
+    "tailwind-merge": "^3.6.0"
   },
-  "types": "./src/index.ts",
+  "types": "./src/index.tsx",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.tsx"
   },
   "scripts": {
     "test:coverage": "vitest run --coverage",
@@ -18,14 +22,14 @@
     "clean": "rimraf dist .turbo"
   },
   "devDependencies": {
-    "typescript": "^5.8.3",
+    "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "jsdom": "^26.0.0",
-    "@types/react": "^19.1.2",
-    "vitest": "^3.1.2"
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
   },
   "name": "@eaip/ui-foundation",
-  "main": "./src/index.ts",
+  "main": "./src/index.tsx",
   "private": true,
   "type": "module",
   "version": "0.0.0"
