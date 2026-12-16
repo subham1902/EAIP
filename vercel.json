@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "eaip-frontend/apps/enterprise-console",
+      "framework": "nextjs",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "platform",
+          "format": "url",
+          "env": "EAIP_PLATFORM_URL"
+        }
+      ]
+    },
+    "platform": {
+      "root": "eaip-platform",
+      "entrypoint": "main:app"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": { "service": "platform" }
+    },
+    {
+      "source": "/api",
+      "destination": { "service": "platform" }
+    },
+    {
+      "source": "/(.*)",
+      "destination": { "service": "frontend" }
+    }
+  ]
+}
