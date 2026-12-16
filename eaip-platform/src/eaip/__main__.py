@@ -17,16 +17,12 @@ from eaip.logging.context import get_logger
 _asyncio_loop: asyncio.AbstractEventLoop | None = None
 
 
-async def _async_main() -> None:
+async def register_runtime_services(lifecycle) -> None:
+    """Register all EAIP runtime services and health checks into *lifecycle*."""
     global _asyncio_loop
     _asyncio_loop = asyncio.get_running_loop()
 
     log = get_logger("eaip.__main__")
-
-    builder = ApplicationBuilder()
-    lifecycle = builder.build()
-
-    await lifecycle.start()
 
     container = lifecycle.platform.container
     events = lifecycle.platform.events
@@ -760,6 +756,15 @@ async def _async_main() -> None:
     container.register_instance(EnterpriseSettingsService, settings_svc)
 
     log.info("services.registered", count=len(container._providers))
+
+
+async def _async_main() -> None:
+    builder = ApplicationBuilder()
+    lifecycle = builder.build()
+    await lifecycle.start()
+    await register_runtime_services(lifecycle)
+
+    log = get_logger("eaip.__main__")
 
     # ------------------------------------------------------------------
 

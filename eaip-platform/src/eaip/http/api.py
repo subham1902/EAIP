@@ -139,6 +139,9 @@ def create_app(lifecycle: ApplicationLifecycle) -> FastAPI:
         version=__version__,
         contact=API_CONTACT,
         license_info=API_LICENSE,
+        docs_url="/api/docs",
+        redoc_url="/api/redoc",
+        openapi_url="/api/openapi.json",
         lifespan=_lifespan,
     )
 
@@ -186,6 +189,7 @@ def create_app(lifecycle: ApplicationLifecycle) -> FastAPI:
     app.state._start_time = time.time()
 
     @app.get("/health")
+    @app.get("/api/health")
     async def health():
         reporter: HealthReporter = lifecycle.platform.health
         report = await reporter.report()
@@ -234,6 +238,7 @@ def create_app(lifecycle: ApplicationLifecycle) -> FastAPI:
         return JSONResponse(content=body, status_code=status_code)
 
     @app.get("/metrics")
+    @app.get("/api/metrics")
     async def metrics():
         from fastapi.responses import PlainTextResponse
         if hasattr(lifecycle.platform.metrics, "export"):
@@ -243,6 +248,7 @@ def create_app(lifecycle: ApplicationLifecycle) -> FastAPI:
             return PlainTextResponse(prometheus_text([]))
 
     @app.get("/ready")
+    @app.get("/api/ready")
     async def ready():
         reporter: HealthReporter = lifecycle.platform.health
         report = await reporter.readiness()
@@ -265,6 +271,7 @@ def create_app(lifecycle: ApplicationLifecycle) -> FastAPI:
         return JSONResponse(content=body, status_code=status_code)
 
     @app.get("/live")
+    @app.get("/api/live")
     async def live():
         reporter: HealthReporter = lifecycle.platform.health
         report = await reporter.liveness()
@@ -275,6 +282,7 @@ def create_app(lifecycle: ApplicationLifecycle) -> FastAPI:
         return JSONResponse(content=body, status_code=200)
 
     @app.get("/version")
+    @app.get("/api/version")
     async def version():
         return {
             "version": __version__,

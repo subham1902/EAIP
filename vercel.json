@@ -28,6 +28,14 @@
       "destination": { "service": "platform" }
     },
     {
+      "source": "/metrics",
+      "destination": { "service": "platform" }
+    },
+    {
+      "source": "/ws",
+      "destination": { "service": "platform" }
+    },
+    {
       "source": "/(.*)",
       "destination": { "service": "frontend" }
     }

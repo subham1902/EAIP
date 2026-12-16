@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import inspect
+import os
 import time
 from typing import Any
 
@@ -145,12 +146,26 @@ class PlatformInfrastructure:
         start = time.monotonic()
 
         env = self._settings.core.environment
-        use_pg = env in (Environment.LOCAL, Environment.DEVELOPMENT, Environment.STAGING, Environment.PRODUCTION)
+        skip_db = os.environ.get("EAIP_SKIP_DB") == "1" or (
+            os.environ.get("VERCEL") == "1"
+            and self._settings.database_provider.provider == "local"
+            and not os.environ.get("EAIP_NEON_HOST")
+            and not os.environ.get("DATABASE_URL")
+        )
+        use_pg = not skip_db and env in (
+            Environment.LOCAL,
+            Environment.DEVELOPMENT,
+            Environment.STAGING,
+            Environment.PRODUCTION,
+        )
 
         if use_pg:
             await self._init_database()
         else:
             self._log.info("infrastructure.skipping_db", environment=env.value)
+
+        if self._db is None and not self._container.has(DatabaseConnection):
+            self._register_null_database()
 
         self._register_infra_health()
 
@@ -162,6 +177,39 @@ class PlatformInfrastructure:
         self._duration = time.monotonic() - start
         self._started = True
         self._log.info("infrastructure.started", duration_s=round(self._duration, 3))
+
+    def _register_null_database(self) -> None:
+        """Register an in-memory no-op DatabaseConnection when no DB pool is active."""
+
+        class _NullDatabaseConnection(DatabaseConnection):
+            async def initialize(self, provider_name: str, **kwargs: Any) -> None:
+                return None
+
+            async def close(self) -> None:
+                return None
+
+            async def execute(self, query: str, *args: Any) -> str:
+                return "SKIPPED 0"
+
+            async def fetchrow(self, query: str, *args: Any) -> Any:
+                return None
+
+            async def fetch(self, query: str, *args: Any) -> list[Any]:
+                return []
+
+            async def fetchval(self, query: str, *args: Any) -> Any:
+                return None
+
+            async def health(self) -> dict[str, Any]:
+                return {"status": "not_initialized", "provider": "memory"}
+
+            async def fetch_row(self, query: str, *args: Any) -> Any:
+                return None
+
+            async def fetch_rows(self, query: str, *args: Any) -> list[Any]:
+                return []
+
+        self._container.register_instance(DatabaseConnection, _NullDatabaseConnection())
 
     async def stop(self) -> None:
         self._log.info("infrastructure.stopping")
