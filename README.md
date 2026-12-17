@@ -1,6 +1,10 @@
+<div align="center">
+  <img src="assets/banner.jpg" alt="EAIP — Enterprise Autonomous Intelligence Platform" width="100%" />
+</div>
+
 # EAIP — Enterprise Autonomous Intelligence Platform
 
-Unified monorepo combining the EAIP Python platform and Next.js frontend applications.
+Unified monorepo combining the EAIP Python platform and Next.js frontend applications—built for **composable, observable, and policy-governed multi-agent orchestration** (`ai_governance`, `guardrails`, `audit_chain`, `provider_routing`, `ai_cost`, `model_evaluation`, and `mcp`).
 
 - **Live Deployment (Vercel):** https://eaip-psi.vercel.app
 - **API Health:** https://eaip-psi.vercel.app/api/health
